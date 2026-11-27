@@ -1,0 +1,153 @@
+
+===== /data/data/com.termux/files/home/soury-analysis/redecoded/sources/defpackage/bf2.java =====
+127:                                             e70Var6.i0(objN3);
+128:                                         }
+129:                                         ma1 ma1Var = (ma1) objN3;
+130:                                         Object objN4 = e70Var6.N();
+131:                                         if (objN4 == ahVar2) {
+132:                                             objN4 = new ek(25, tp2Var2);
+133:                                             e70Var6.i0(objN4);
+134:                                         }
+135:                                         MainScreensKt.HomeScreen(appViewModelD, ma1Var, (ma1) objN4, e70Var6, 432, 0);
+136:                                         e70Var6.r(false);
+137:                                         break;
+138:                                     case 3:
+139:                                         e70 e70Var7 = (e70) x60Var3;
+140:                                         e70Var7.Y(275958528);
+141:                                         MainScreensKt.StoreScreen(mainActivity2.d(), e70Var7, 0);
+142:                                         e70Var7.r(false);
+143:                                         break;
+144:                                     case 4:
+145:                                         e70 e70Var8 = (e70) x60Var3;
+146:                                         e70Var8.Y(275961763);
+---
+271:                                         e70 e70Var23 = (e70) x60Var3;
+272:                                         e70Var23.Y(276049173);
+273:                                         AppViewModel appViewModelD8 = mainActivity2.d();
+274:                                         Object objN11 = e70Var23.N();
+275:                                         if (objN11 == ahVar2) {
+276:                                             objN11 = new td2(8);
+277:                                             e70Var23.i0(objN11);
+278:                                         }
+279:                                         MainScreensKt.HomeScreen(appViewModelD8, (ma1) objN11, null, e70Var23, 48, 4);
+280:                                         e70Var23.r(false);
+281:                                         break;
+282:                                 }
+283:                                 return ti4.a;
+284:                             }
+285:                         }, x60Var2), x60Var2, 1597824);
+286:                         e70Var5.r(true);
+287:                     } else {
+288:                         e70Var3.S();
+289:                     }
+290:                     break;
+---
+
+===== /data/data/com.termux/files/home/soury-analysis/redecoded/sources/com/example/ui/screens/MainScreensKt.java =====
+8802:     /* JADX WARN: Removed duplicated region for block: B:74:0x01b3  */
+8803:     /* JADX WARN: Removed duplicated region for block: B:78:0x01cf  */
+8804:     /* JADX WARN: Removed duplicated region for block: B:82:0x01eb  */
+8805:     /* JADX WARN: Removed duplicated region for block: B:86:0x0229  */
+8806:     /* JADX WARN: Removed duplicated region for block: B:88:? A[RETURN, SYNTHETIC] */
+8807:     /*
+8808:         Code decompiled incorrectly, please refer to instructions dump.
+8809:     */
+8810:     public static final void HomeScreen(AppViewModel appViewModel, ma1 ma1Var, ma1 ma1Var2, x60 x60Var, int i, int i2) {
+8811:         int i3;
+8812:         ma1 ma1Var3;
+8813:         ah ahVar;
+8814:         ma1 ma1Var4;
+8815:         tp2 tp2VarF;
+8816:         tp2 tp2VarF2;
+8817:         Object objN;
+8818:         tp2 tp2Var;
+8819:         Object objN2;
+8820:         tp2 tp2Var2;
+8821:         Object objN3;
+---
+9570:                 e70Var3.r(true);
+9571:             }
+9572:         }
+9573:         return ti4.a;
+9574:     }
+9575: 
+9576:     /* JADX INFO: Access modifiers changed from: private */
+9577:     public static final ti4 HomeScreen$lambda$159(AppViewModel appViewModel, ma1 ma1Var, ma1 ma1Var2, int i, int i2, x60 x60Var, int i3) {
+9578:         HomeScreen(appViewModel, ma1Var, ma1Var2, x60Var, ka2.T(i | 1), i2);
+9579:         return ti4.a;
+9580:     }
+9581: 
+9582:     /* JADX WARN: Removed duplicated region for block: B:100:0x0332  */
+9583:     /* JADX WARN: Removed duplicated region for block: B:103:0x038d  */
+9584:     /* JADX WARN: Removed duplicated region for block: B:104:0x0391  */
+9585:     /* JADX WARN: Removed duplicated region for block: B:109:0x03ac  */
+9586:     /* JADX WARN: Removed duplicated region for block: B:113:0x03c2  */
+9587:     /* JADX WARN: Removed duplicated region for block: B:129:0x0457  */
+9588:     /* JADX WARN: Removed duplicated region for block: B:98:0x031d  */
+9589:     /*
+---
+
+===== /data/data/com.termux/files/home/soury-analysis/redecoded/sources/com/example/ui/screens/HomeScreenRedesignKt.java =====
+704:     }
+705: 
+706:     /* JADX INFO: Access modifiers changed from: private */
+707:     public static final ti4 HomeRedesignContent$lambda$29(String str, ka1 ka1Var, ma1 ma1Var, int i, x60 x60Var, int i2) {
+708:         HomeRedesignContent(str, ka1Var, ma1Var, x60Var, ka2.T(i | 1));
+709:         return ti4.a;
+710:     }
+711: 
+712:     public static final void HomeScreenRedesign(final double d, int i, final ma1 ma1Var, final ma1 ma1Var2, x60 x60Var, final int i2, final int i3) {
+713:         int i4;
+714:         final int i5;
+715:         ma1Var.getClass();
+716:         ma1Var2.getClass();
+717:         e70 e70Var = (e70) x60Var;
+718:         e70Var.a0(-1421268436);
+719:         if ((i2 & 6) == 0) {
+720:             i4 = (e70Var.c(d) ? 4 : 2) | i2;
+721:         } else {
+722:             i4 = i2;
+723:         }
+---
+3092:         qr0.B0(qr0Var, j, ka2.a(f8, f9), tb2.a(f7, f7), dk2.c(f10, f10), new h44(qr0Var.i0(2.2f), 0.0f, 0, 0, null, 30), 224);
+3093:         qr0.o0(qr0Var, j, 0.22f * f7, ka2.a(fC / 2.0f, fB / 2.0f), new h44(qr0Var.i0(2.0f), 0.0f, 0, 0, null, 30), 104);
+3094:         qr0.o0(qr0Var, j, f7 * 0.06f, ka2.a((0.74f * f7) + f8, (f7 * 0.26f) + f9), null, 120);
+3095:         return ti4.a;
+3096:     }
+3097: 
+3098:     /* JADX INFO: Access modifiers changed from: private */
+3099:     public static final ti4 HomeScreenRedesign$lambda$148(double d, int i, ma1 ma1Var, ma1 ma1Var2, int i2, int i3, x60 x60Var, int i4) {
+3100:         HomeScreenRedesign(d, i, ma1Var, ma1Var2, x60Var, ka2.T(i2 | 1), i3);
+3101:         return ti4.a;
+3102:     }
+3103: 
+3104:     private static final void HomeScreenRedesignPreview(x60 x60Var, int i) {
+3105:         e70 e70Var = (e70) x60Var;
+3106:         e70Var.a0(-982738194);
+3107:         if (i == 0 && e70Var.E()) {
+3108:             e70Var.S();
+3109:         } else {
+3110:             Object objN = e70Var.N();
+3111:             ah ahVar = v60.a;
+---
+3114:                 e70Var.i0(objN);
+3115:             }
+3116:             ma1 ma1Var = (ma1) objN;
+3117:             Object objN2 = e70Var.N();
+3118:             if (objN2 == ahVar) {
+3119:                 objN2 = new lh1(3);
+3120:                 e70Var.i0(objN2);
+3121:             }
+3122:             HomeScreenRedesign(5.1d, 0, ma1Var, (ma1) objN2, e70Var, 3462, 2);
+3123:         }
+3124:         jg3 jg3VarV = e70Var.v();
+3125:         if (jg3VarV != null) {
+3126:             jg3VarV.d = new gs0(i, 1);
+3127:         }
+3128:     }
+3129: 
+3130:     /* JADX INFO: Access modifiers changed from: private */
+3131:     public static final ti4 HomeScreenRedesignPreview$lambda$150$lambda$149(String str) {
+3132:         str.getClass();
+3133:         return ti4.a;
+---
