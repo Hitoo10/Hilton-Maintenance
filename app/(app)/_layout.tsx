@@ -21,7 +21,6 @@ export default function AppLayout() {
     }}>
       <Tabs.Screen name="index" options={{ title: 'الرئيسية' }} />
       <Tabs.Screen name="tasks" options={{ title: 'البلاغات' }} />
-      <Tabs.Screen name="handover" options={{ title: 'الشيفت' }} />
       <Tabs.Screen name="chat" options={{ title: 'الفريق' }} />
       <Tabs.Screen name="notifications" options={{ title: 'التنبيهات' }} />
       <Tabs.Screen name="profile" options={{ title: 'حسابي' }} />
