@@ -65,6 +65,7 @@ export default function Dashboard() {
           <Stat label="معلقة" value={data?.pending ?? 0} accent={colors.orange} />
           <Stat label="مكتملة" value={data?.completed ?? 0} accent={colors.green} />
           <Stat label="أولوية حرجة" value={data?.critical ?? 0} accent={colors.red} />
+          <Stat label="فنيون نشطون" value={data?.activeTechnicians ?? 0} accent={colors.text} />
         </View>
 
         <SectionTitle>الشيفت الحالي</SectionTitle>
