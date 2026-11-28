@@ -1,13 +1,11 @@
 import { supabase } from '@/lib/supabase';
-import type { Handover, Message, NotificationItem, Priority, Profile, Shift, Task, TaskStatus } from '@/lib/types';
+import type { Message, NotificationItem, Priority, Profile, Task, TaskStatus } from '@/lib/types';
 import { colors } from '@/lib/theme';
 
 export async function getDashboard() {
-  const [{ data: tasks }, { data: profiles }, { data: shifts }, { data: handovers }] = await Promise.all([
+  const [{ data: tasks }, { data: profiles }] = await Promise.all([
     supabase.from('tasks').select('id,status,priority,created_at,title,location,room_number').order('created_at', { ascending: false }),
     supabase.from('profiles').select('id,status,role').eq('status', 'active'),
-    supabase.from('shifts').select('*').eq('is_active', true),
-    supabase.from('handovers').select('*, outgoing:profiles!handovers_outgoing_user_id_fkey(username), incoming:profiles!handovers_incoming_user_id_fkey(username)').order('submitted_at', { ascending: false }).limit(1),
   ]);
   const list = (tasks ?? []) as Pick<Task, 'id'|'status'|'priority'|'created_at'>[];
   const count = (s: TaskStatus) => list.filter((t) => t.status === s).length;
@@ -19,9 +17,7 @@ export async function getDashboard() {
     completed: count('Completed'),
     critical: list.filter((t) => t.priority === 'Critical' && t.status !== 'Completed').length,
     activeTechnicians: (profiles ?? []).filter((p: any) => p.role === 'technician').length,
-    shifts: (shifts ?? []) as Shift[],
     latestTasks: list.slice(0, 8) as unknown as Task[],
-    latestHandover: (handovers ?? [])[0] as Handover | undefined,
   };
 }
 
@@ -66,23 +62,6 @@ export async function listNotifications() {
 }
 export async function markAllNotificationsRead() {
   await supabase.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null);
-}
-export async function submitHandover(input: { handover_notes: string; task_ids: string[]; requires_immediate_attention: string[]; incoming_user_id?: string | null }) {
-  const { data: user } = await supabase.auth.getUser();
-  const { data: profile } = await supabase.from('profiles').select('*').eq('id', user.user!.id).single();
-  const { data, error } = await supabase.from('handovers').insert({ team_id: profile.team_id, outgoing_user_id: user.user!.id, previous_shift_id: profile.current_shift_id, handover_notes: input.handover_notes } as any).select().single();
-  if (error) throw error;
-  const rows = input.task_ids.map((task_id) => ({ handover_id: data.id, task_id, requires_immediate_attention: input.requires_immediate_attention.includes(task_id) }));
-  if (rows.length) await supabase.from('handover_tasks').insert(rows as any);
-  return data as Handover;
-}
-export async function confirmHandover(id: string, accept: boolean, reason?: string) {
-  const { data: user } = await supabase.auth.getUser();
-  const patch = accept
-    ? { status: 'Confirmed', incoming_user_id: user.user!.id, confirmed_at: new Date().toISOString(), rejection_reason: null }
-    : { status: 'Rejected', incoming_user_id: user.user!.id, rejection_reason: reason ?? '' };
-  const { error } = await supabase.from('handovers').update(patch).eq('id', id);
-  if (error) throw error;
 }
 export async function listProfiles() {
   const { data, error } = await supabase.from('profiles').select('*').eq('status', 'active').order('username');
