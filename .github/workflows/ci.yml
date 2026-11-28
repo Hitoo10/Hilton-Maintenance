@@ -2,7 +2,7 @@ name: Hilton Maintenance CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, hilton-maintenance-redesign]
   pull_request:
     branches: [main]
   workflow_dispatch:
