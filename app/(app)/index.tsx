@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
-import { RefreshControl, ScrollView, Text, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useFocusEffect, Link } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Screen, Card, Title, Subtitle, Badge, Button } from '@/components/ui';
@@ -23,6 +24,7 @@ function SectionTitle({ children }: { children: string }) {
 
 export default function Dashboard() {
   const { profile, signOut } = useAuth();
+  const router = useRouter();
   const [data, setData] = useState<any>(null);
   const [refreshing, setRefreshing] = useState(false);
   const load = async () => {
@@ -87,7 +89,7 @@ export default function Dashboard() {
 
         <SectionTitle>أحدث بلاغات الصيانة</SectionTitle>
         {(data?.latestTasks ?? []).length ? (data.latestTasks.map((task: Task) => (
-          <Link key={task.id} href={`/tasks/${task.id}`} asChild>
+          <Pressable key={task.id} onPress={() => router.push(`/tasks/${task.id}`)}>
             <Card>
               <View style={{ flexDirection: 'row-reverse', justifyContent: 'space-between', alignItems: 'center' }}>
                 <Badge label={task.priority} color={priorityColor(task.priority)} />
@@ -96,7 +98,7 @@ export default function Dashboard() {
               <Text style={{ color: colors.text, textAlign: 'right', marginTop: 10, fontWeight: '900', fontSize: 15 }}>{task.title}</Text>
               <Text style={{ color: colors.muted, textAlign: 'right', marginTop: 4 }}>{task.location}{task.room_number ? ` • غرفة ${task.room_number}` : ''}</Text>
             </Card>
-          </Link>
+          </Pressable>
         ))) : <Card><Text style={{ color: colors.muted, textAlign: 'center' }}>لا توجد بلاغات حديثة</Text></Card>}
         <Text style={{ color: colors.muted, textAlign: 'center', fontSize: 10, marginTop: 8 }}>HILTON MAINTENANCE • OPERATIONS</Text>
       </ScrollView>
