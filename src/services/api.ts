@@ -3,7 +3,7 @@ import type { Handover, Message, NotificationItem, Priority, Profile, Shift, Tas
 
 export async function getDashboard() {
   const [{ data: tasks }, { data: profiles }, { data: shifts }, { data: handovers }] = await Promise.all([
-    supabase.from('tasks').select('id,status,priority,created_at').order('created_at', { ascending: false }),
+    supabase.from('tasks').select('id,status,priority,created_at,title,location,room_number').order('created_at', { ascending: false }),
     supabase.from('profiles').select('id,status,role').eq('status', 'active'),
     supabase.from('shifts').select('*').eq('is_active', true),
     supabase.from('handovers').select('*, outgoing:profiles!handovers_outgoing_user_id_fkey(username), incoming:profiles!handovers_incoming_user_id_fkey(username)').order('submitted_at', { ascending: false }).limit(1),
