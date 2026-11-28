@@ -93,7 +93,7 @@ export default function LoginScreen() {
         >
           <Card>
             <Title>{ar.appName}</Title>
-            <Subtitle>إدارة صيانة الفندق بين الشيفتات</Subtitle>
+            <Subtitle>منصة متابعة أعمال صيانة الفندق</Subtitle>
 
             <Input
               autoCapitalize="none"
