@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   build-apk:
-    name: Build installable Android debug APK
+    name: Build standalone Android APK
     runs-on: ubuntu-latest
     env:
       EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
@@ -65,14 +65,21 @@ jobs:
       - name: Generate native Android project
         run: npx expo prebuild --platform android --non-interactive
 
-      - name: Build debug APK
+      - name: Build standalone release APK (includes JavaScript bundle)
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleRelease --no-daemon
 
-      - name: Upload APK artifact
+      - name: Verify JavaScript bundle is packaged
+        shell: bash
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -f "$APK"
+          unzip -l "$APK" | grep -E 'assets/index\.android\.bundle|index\.android\.bundle' || { echo "::error::JavaScript bundle is missing from APK"; exit 1; }
+
+      - name: Upload standalone APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: hilton-maintenance-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: hilton-maintenance-standalone-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 7
