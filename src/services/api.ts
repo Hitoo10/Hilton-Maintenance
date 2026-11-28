@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase';
 import type { Handover, Message, NotificationItem, Priority, Profile, Shift, Task, TaskStatus } from '@/lib/types';
+import { colors } from '@/lib/theme';
 
 export async function getDashboard() {
   const [{ data: tasks }, { data: profiles }, { data: shifts }, { data: handovers }] = await Promise.all([
@@ -88,5 +89,5 @@ export async function listProfiles() {
   if (error) throw error;
   return (data ?? []) as Profile[];
 }
-export function priorityColor(p?: Priority) { return p === 'Critical' ? '#FF4D5E' : p === 'High' ? '#FF9F2E' : p === 'Medium' ? '#2F7DFF' : '#23C483'; }
-export function statusColor(s?: TaskStatus) { return s === 'Completed' ? '#23C483' : s === 'Pending' ? '#FF9F2E' : s === 'In Progress' ? '#2F7DFF' : '#AAB6C8'; }
+export function priorityColor(p?: Priority) { return p === 'Critical' ? colors.red : p === 'High' ? colors.orange : p === 'Medium' ? colors.blue : colors.green; }
+export function statusColor(s?: TaskStatus) { return s === 'Completed' ? colors.green : s === 'Pending' ? colors.orange : s === 'In Progress' ? colors.mint : colors.muted; }
