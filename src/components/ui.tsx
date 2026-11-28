@@ -29,7 +29,7 @@ export function Subtitle({ children }: { children: React.ReactNode }) {
 export function Button({ title, onPress, variant = 'primary', loading, disabled }: {
   title: string; onPress?: () => void; variant?: 'primary'|'ghost'|'danger'; loading?: boolean; disabled?: boolean;
 }) {
-  const gradient = variant === 'danger'
+  const gradient: [string, string] = variant === 'danger'
     ? ['#A92F55', '#70264D']
     : ['#0197AF', '#4B227A'];
   return (
