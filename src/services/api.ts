@@ -3,11 +3,15 @@ import type { Message, NotificationItem, Priority, Profile, Task, TaskStatus } f
 import { colors } from '@/lib/theme';
 
 export async function getDashboard() {
-  const [{ data: tasks }, { data: profiles }] = await Promise.all([
+  const [tasksResult, profilesResult] = await Promise.all([
     supabase.from('tasks').select('id,status,priority,created_at,title,location,room_number').order('created_at', { ascending: false }),
     supabase.from('profiles').select('id,status,role').eq('status', 'active'),
   ]);
-  const list = (tasks ?? []) as Pick<Task, 'id'|'status'|'priority'|'created_at'>[];
+  if (tasksResult.error) throw tasksResult.error;
+  if (profilesResult.error) throw profilesResult.error;
+  const tasks = tasksResult.data;
+  const profiles = profilesResult.data;
+  const list = (tasks ?? []) as Pick<Task, 'id'|'status'|'priority'|'created_at'|'title'|'location'|'room_number'>[];
   const count = (s: TaskStatus) => list.filter((t) => t.status === s).length;
   return {
     total: list.length,
@@ -17,7 +21,7 @@ export async function getDashboard() {
     completed: count('Completed'),
     critical: list.filter((t) => t.priority === 'Critical' && t.status !== 'Completed').length,
     activeTechnicians: (profiles ?? []).filter((p: any) => p.role === 'technician').length,
-    latestTasks: list.slice(0, 8) as unknown as Task[],
+    latestTasks: list.slice(0, 8),
   };
 }
 
@@ -61,7 +65,8 @@ export async function listNotifications() {
   return (data ?? []) as NotificationItem[];
 }
 export async function markAllNotificationsRead() {
-  await supabase.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null);
+  const { error } = await supabase.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null);
+  if (error) throw error;
 }
 export async function listProfiles() {
   const { data, error } = await supabase.from('profiles').select('*').eq('status', 'active').order('username');
