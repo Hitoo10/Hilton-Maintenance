@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { useFocusEffect, Link } from 'expo-router';
+import { useRouter, useFocusEffect, Link } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Screen, Card, Title, Subtitle, Badge, Button } from '@/components/ui';
 import { getDashboard, priorityColor, statusColor } from '@/services/api';
@@ -69,23 +68,6 @@ export default function Dashboard() {
           <Stat label="أولوية حرجة" value={data?.critical ?? 0} accent={colors.red} />
           <Stat label="فنيون نشطون" value={data?.activeTechnicians ?? 0} accent={colors.text} />
         </View>
-
-        <SectionTitle>الشيفت الحالي</SectionTitle>
-        <Card>
-          {(data?.shifts ?? []).length ? (data.shifts.map((shift: any) => (
-            <View key={shift.id} style={{ flexDirection: 'row-reverse', justifyContent: 'space-between', paddingVertical: 5 }}>
-              <Text style={{ color: colors.text, fontWeight: '800' }}>{shift.name}</Text>
-              <Text style={{ color: colors.muted }}>{shift.start_time} — {shift.end_time}</Text>
-            </View>
-          ))) : <Text style={{ color: colors.muted, textAlign: 'right' }}>لا توجد بيانات شيفت متاحة حالياً</Text>}
-        </Card>
-
-        <SectionTitle>آخر تسليم شيفت</SectionTitle>
-        <Card>
-          {data?.latestHandover
-            ? <><Text style={{ color: colors.text, textAlign: 'right', fontWeight: '800' }}>{data.latestHandover.status}</Text><Text style={{ color: colors.muted, textAlign: 'right', marginTop: 5 }}>تسليم من: {data.latestHandover.outgoing?.username ?? 'غير محدد'}</Text></>
-            : <Text style={{ color: colors.muted, textAlign: 'right' }}>لا يوجد تسليم شيفت مسجل</Text>}
-        </Card>
 
         <SectionTitle>أحدث بلاغات الصيانة</SectionTitle>
         {(data?.latestTasks ?? []).length ? (data.latestTasks.map((task: Task) => (
