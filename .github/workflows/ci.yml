@@ -33,6 +33,9 @@ jobs:
       - name: Expo Android bundle check
         run: npx expo export --platform android
 
+      - name: Expo dependency diagnostics
+        run: npx expo-doctor
+
   edge-function-checks:
     name: Supabase Edge Function checks
     runs-on: ubuntu-latest
